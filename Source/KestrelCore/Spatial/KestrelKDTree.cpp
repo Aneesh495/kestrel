@@ -1,5 +1,6 @@
 #include "KestrelKDTree.h"
 #include <algorithm>
+#include <functional>
 #include <queue>
 
 namespace Kestrel {
