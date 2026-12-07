@@ -95,7 +95,8 @@ add_test(NAME MAVLinkCRC COMMAND test_mavlink_crc)
 
 add_executable(test_blueprint_ast_verification tests/test_blueprint_ast_verification.cpp)
 target_link_libraries(test_blueprint_ast_verification PRIVATE kestrel_vm_lib)
-add_test(NAME BlueprintASTVerification COMMAND test_blueprint_ast_verification)
+add_test(NAME BlueprintASTVerification COMMAND test_blueprint_ast_verification
+         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_executable(test_sitl_integration tests/test_sitl_integration.cpp)
 target_link_libraries(test_sitl_integration PRIVATE kestrel_sim_lib)
