@@ -111,3 +111,4 @@ target_link_libraries(test_regression_bugs PRIVATE kestrel_core)
 add_test(NAME RegressionBugs COMMAND test_regression_bugs)
 
 add_test(NAME SITLCliArguments COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_sitl_cli.sh $<TARGET_FILE:kestrel-sim>)
+add_test(NAME VMCliArguments COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_vm_cli.sh $<TARGET_FILE:kestrel-vm>)
