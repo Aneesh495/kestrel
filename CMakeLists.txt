@@ -109,3 +109,5 @@ add_test(NAME WindGustRejection COMMAND test_wind_gust_rejection)
 add_executable(test_regression_bugs tests/test_regression_bugs.cpp)
 target_link_libraries(test_regression_bugs PRIVATE kestrel_core)
 add_test(NAME RegressionBugs COMMAND test_regression_bugs)
+
+add_test(NAME VMCliArguments COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_vm_cli.sh $<TARGET_FILE:kestrel-vm>)

@@ -16,6 +16,25 @@ void PrintBanner() {
 }
 
 int main(int argc, char** argv) {
+    if (argc > 1) {
+        const std::string first = argv[1];
+        if (first == "--help" || first == "-h") {
+            if (argc != 2) {
+                std::cerr << "Error: --help does not accept extra arguments\n";
+                return 2;
+            }
+            std::cout << "Usage: kestrel-vm [blueprint-path]\n"
+                      << "Validate Blueprint graphs under a file or directory.\n"
+                      << "The default path is Content/Blueprints.\n";
+            return 0;
+        }
+    }
+    if (argc > 2) {
+        std::cerr << "Error: unexpected extra argument: " << argv[2] << "\n";
+        std::cerr << "Usage: kestrel-vm [blueprint-path]\n";
+        return 2;
+    }
+
     PrintBanner();
 
     std::string targetPath = "Content/Blueprints";
